@@ -1,0 +1,20 @@
+# Local development vars for `wrangler dev`. Copy to .dev.vars and fill in.
+# Secrets for production deploys are set with `wrangler secret put` instead.
+
+# Postgres connection string
+DATABASE_URL=postgresql://user:password@host/dbname
+
+# Web runner — URL of the runner and a shared key that must match
+# the runner's API_KEY value.
+WEB_RUNNER_URL=http://localhost:3002
+WEB_RUNNER_API_KEY=super-secret-stuff
+
+# Optional: encryption key for secret app variables — `openssl rand -hex 32`
+# ENCRYPTION_KEY=replace-me
+
+# Optional: S3 credentials for presigning screenshot URLs in the dashboard
+# (should match the bucket the web runner uploads to)
+# S3_BUCKET=your-screenshots-bucket
+# S3_REGION=us-east-2
+# AWS_ACCESS_KEY_ID=...
+# AWS_SECRET_ACCESS_KEY=...

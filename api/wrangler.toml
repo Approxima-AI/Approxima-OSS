@@ -1,0 +1,28 @@
+name = "approxima-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./static"
+binding = "ASSETS"
+
+[vars]
+# Replace these with your own deployment URLs.
+WEB_RUNNER_URL = "https://your-web-runner.example.com"
+S3_BUCKET = "your-screenshots-bucket"
+S3_REGION = "us-east-2"
+
+[triggers]
+crons = ["*/5 * * * *"]  # every 5 minutes — reap stale runs + retry dispatch
+
+[observability]
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+# Secrets (set via `wrangler secret put`):
+# DATABASE_URL
+# WEB_RUNNER_API_KEY
+# ENCRYPTION_KEY        (optional, for secret app variables)
+# AWS_ACCESS_KEY_ID
+# AWS_SECRET_ACCESS_KEY

@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+.claude/
+next-env.d.ts
+.dev.vars
+.env
+.wrangler/
+api/static/
+
+# Playwright
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+frontend/.playwright/
+/test-results/

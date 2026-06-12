@@ -1,0 +1,29 @@
+{
+  "name": "approxima",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:api": "npm run dev -w api",
+    "dev:web-runner": "npm run dev -w web-runner",
+    "build": "npm run build -w frontend && rm -rf api/static && cp -r frontend/out api/static",
+    "typecheck": "npm run typecheck -w api && npx -w frontend tsc --noEmit && npm run typecheck -w web-runner",
+    "test:api": "npm run test -w api",
+    "test:web-runner": "npm run test -w web-runner",
+    "test:frontend": "npm run test -w frontend",
+    "test": "npm run test:api && npm run test:web-runner && npm run test:frontend",
+    "deploy": "npm run deploy -w api",
+    "versions": "npm run versions -w api"
+  },
+  "workspaces": [
+    "frontend",
+    "api",
+    "web-runner"
+  ],
+  "overrides": {
+    "esbuild": "^0.25.0",
+    "undici": "^7.24.0",
+    "postcss": "^8.5.10",
+    "shell-quote": "^1.8.4"
+  }
+}
