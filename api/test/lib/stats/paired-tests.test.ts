@@ -99,6 +99,12 @@ describe("mcnemar", () => {
     expect(r.p).toBeGreaterThan(0.001);
   });
 
+  it("does not report significance when discordant counts are equal (n >= 25)", () => {
+    // |b-c| = 0 must clamp the Yates-corrected difference to 0, not -1.
+    expect(mcnemar(15, 15)).toEqual({ chi2: 0, p: 1, method: "chi2" });
+    expect(mcnemar(15, 14)).toEqual({ chi2: 0, p: 1, method: "chi2" });
+  });
+
   it("is symmetric in b and c for chi2 branch", () => {
     const a = mcnemar(30, 10);
     const b = mcnemar(10, 30);
