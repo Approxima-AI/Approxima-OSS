@@ -106,7 +106,7 @@ export function mcnemar(b: number, c: number): { chi2: number; p: number; method
     return { chi2: NaN, p, method: "exact" };
   }
 
-  const diff = Math.abs(b - c) - 1; // Yates' continuity correction
+  const diff = Math.max(0, Math.abs(b - c) - 1); // Yates' continuity correction, clamped at 0
   const chi2 = (diff * diff) / n;
   return { chi2, p: chiSqSurvivalDf1(chi2), method: "chi2" };
 }
